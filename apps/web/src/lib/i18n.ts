@@ -8,6 +8,7 @@ export interface Copy {
   statusBody: string;
   languageLabel: string;
   toggleLabel: string;
+  toggleAriaLabel: string;
 }
 
 export const COPY: Record<Locale, Copy> = {
@@ -21,6 +22,7 @@ export const COPY: Record<Locale, Copy> = {
       "This interface is an initial shell. Deployment orchestration, authentication, and live host metrics are not yet enabled.",
     languageLabel: "Language",
     toggleLabel: "Español",
+    toggleAriaLabel: "Switch language to Spanish",
   },
   es: {
     badge: "En desarrollo",
@@ -32,5 +34,6 @@ export const COPY: Record<Locale, Copy> = {
       "Esta interfaz es una base inicial. La orquestación de despliegues, la autenticación y las métricas en vivo aún no están habilitadas.",
     languageLabel: "Idioma",
     toggleLabel: "English",
+    toggleAriaLabel: "Cambiar idioma a inglés",
   },
 };

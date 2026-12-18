@@ -1,5 +1,6 @@
 import { openapi } from "@elysiajs/openapi";
 import { Elysia, t } from "elysia";
+import { version } from "../package.json";
 
 const healthResponseSchema = t.Object({
   status: t.Literal("ok"),
@@ -12,7 +13,7 @@ export function createApp() {
         documentation: {
           info: {
             title: "Doploy API",
-            version: "0.0.0",
+            version,
             description: "Doploy self-hosted deployment platform API",
           },
         },

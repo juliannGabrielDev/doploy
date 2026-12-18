@@ -4,6 +4,10 @@ import { COPY, type Locale } from "$lib/i18n";
 let locale = $state<Locale>("en");
 const t = $derived(COPY[locale]);
 
+$effect(() => {
+  document.documentElement.lang = locale;
+});
+
 function toggleLocale() {
   locale = locale === "en" ? "es" : "en";
 }
@@ -23,7 +27,7 @@ function toggleLocale() {
         type="button"
         data-testid="language-toggle"
         onclick={toggleLocale}
-        aria-label={t.languageLabel}
+        aria-label={t.toggleAriaLabel}
         class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700"
       >
         {t.toggleLabel}

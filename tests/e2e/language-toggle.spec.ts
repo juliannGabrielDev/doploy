@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("renders English and toggles to Spanish without Docker", async ({
+test("renders English, synchronizes html lang, and toggles to Spanish via keyboard and click", async ({
   page,
 }) => {
   await page.goto("/");
 
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByTestId("status-badge")).toHaveText(
     "Under Development",
   );
@@ -12,15 +13,26 @@ test("renders English and toggles to Spanish without Docker", async ({
     "Foundation Workspace",
   );
 
-  await page.getByTestId("language-toggle").click();
+  const toggleButton = page.getByRole("button", {
+    name: "Switch language to Spanish",
+  });
+  await expect(toggleButton).toBeVisible();
+  await toggleButton.click();
 
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.getByTestId("status-badge")).toHaveText("En desarrollo");
   await expect(page.getByTestId("status-title")).toHaveText(
     "Base del espacio de trabajo",
   );
 
-  await page.getByTestId("language-toggle").click();
+  const restoreButton = page.getByRole("button", {
+    name: "Cambiar idioma a inglés",
+  });
+  await expect(restoreButton).toBeVisible();
+  await restoreButton.focus();
+  await restoreButton.press("Enter");
 
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByTestId("status-badge")).toHaveText(
     "Under Development",
   );
