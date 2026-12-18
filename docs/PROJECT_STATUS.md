@@ -1,13 +1,11 @@
 # Doploy | Project status
 
-**2026-12-18 · DOPLOY-FIX-002 complete · Ready for release/0.1.0 commit (publication pending)**
+**2026-12-18 · Foundation verified · v0.1.0 prerelease**
 
 ## Verified implementation
 
 - **Repository:** `https://github.com/juliannGabrielDev/doploy`
-- **Verified `main` revision:** `823aa64a2ee65200b22b85c18e5d65b683bc7efa`
-- **Merged pull request:** `https://github.com/juliannGabrielDev/doploy/pull/1` (`DOPLOY-FIX-001`)
-- **Current branch:** `release/0.1.0` (branched from `823aa64a2ee65200b22b85c18e5d65b683bc7efa`)
+- **Verified foundation:** [PR #1](https://github.com/juliannGabrielDev/doploy/pull/1) and [PR #2](https://github.com/juliannGabrielDev/doploy/pull/2) merged into `main`. [CI #6](https://github.com/juliannGabrielDev/doploy/actions/runs/50382476483) passed on `9cf9cfbecf644512a3f979498ef109db7ba09cbc`.
 - **Runtime:** Bun `1.4.4` (`packageManager: "bun@1.4.4"`)
 - **Version:** `0.1.0` across root, `@doploy/web`, `@doploy/api`, `@doploy/worker`, OpenAPI metadata, and `bun.lock` workspace entries.
 
@@ -43,18 +41,18 @@
 
 ### Release preparation status
 
-- `docs/releases/0.1.0.md` and `CHANGELOG.md` are prepared on `release/0.1.0` and await commit, PR/merge, tagging (`v0.1.0`), and GitHub prerelease publication.
+- See [release notes](releases/0.1.0.md) and [GitHub Releases](https://github.com/juliannGabrielDev/doploy/releases) for publication status.
 - No GitHub Release, tag, or package publication has occurred.
 
 ## Context handoff (for future agents)
 
-- **Baseline:** `main` at `823aa64a2ee65200b22b85c18e5d65b683bc7efa` (CI run `50366038315` passed). Release prep edits are uncommitted on `release/0.1.0`.
+- **Baseline:** `main` at `9cf9cfb` passed CI #6 after PR #2.
 - **Implemented:** Bun `1.4.4` monorepo with `apps/web` (SvelteKit 2 + Svelte 5 + Tailwind v4, `en`/`es` i18n with `html[lang]` sync), `apps/api` (Elysia `GET /api/v1/health` + OpenAPI `0.1.0`), `apps/worker` (`--check` exit `0`), Biome, `svelte-check`, `tsc`, Bun tests, Playwright e2e, and GitHub Actions CI.
 - **Approved architecture:** Single-host Docker deployment platform with modular monolith (`apps/web`, `apps/api`, `apps/worker`), planned shared packages (`packages/database`, `packages/docker`, `packages/shared`, `packages/config`, `packages/ui`), SQLite + Drizzle ORM, Better Auth, Dockerode behind `ContainerProvider`, Traefik, REST + SSE.
 - **Not yet implemented:** Authentication, SQLite/Drizzle persistence, Dockerode integration, deployment queue, rollback, Traefik routing, GitHub webhooks, Let's Encrypt TLS, live monitoring/metrics.
 - **Key docs:** `AGENTS.md`, `README.md`, `CHANGELOG.md`, `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/TECH_STACK.md`, `docs/DEVELOPMENT_STANDARDS.md`, `docs/ROADMAP.md`, `docs/releases/0.1.0.md`.
 - **Known limitations / deferred:** No license selected (do not add license text or badges). Linux test distribution, administrator/secret recovery procedures, and rollback image retention remain open.
-- **Unverified assumptions:** `release/0.1.0` edits have not been pushed or executed on remote CI yet. SQLite, Better Auth, and Dockerode compatibility with Bun `1.4.4` remain unverified.
+- **Unverified assumptions:** SQLite, Better Auth, and Dockerode compatibility with Bun `1.4.4` remain unverified.
 - **Next milestone (`0.2.0` prerequisites):** After publishing `v0.1.0` as a prerelease, start `0.2.0` (Core infrastructure) by validating SQLite + Drizzle migrations in a new `packages/database` workspace package, then Better Auth single-admin provisioning and encrypted secrets storage.
 
 ## Deferred decisions
@@ -63,4 +61,4 @@ License selection is pending. Do not add license text or select a package licens
 
 ## Next action
 
-Review `release/0.1.0`, commit and push to open a release PR to `main`, verify CI passes, update the `0.1.0` release date in `CHANGELOG.md` when publishing, and create the `v0.1.0` annotated tag and GitHub **prerelease**.
+Verify the v0.1.0 prerelease on GitHub before starting the SQLite and Drizzle compatibility checks for 0.2.0.

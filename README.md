@@ -4,7 +4,7 @@
 
 Lightweight, open-source, self-hosted deployment platform for single-host Docker environments.
 
-> **Status:** Development foundation (`0.1.0` prerelease preparation). Not production-ready.
+> **Status:** Development foundation (`0.1.0` prerelease). Not production-ready.
 
 ## Project Overview
 
@@ -36,7 +36,7 @@ bun install --frozen-lockfile
 | `bun run dev` | Run web, API, and worker in development mode | Starts all workspace dev scripts |
 | `bun run dev:web` | Start SvelteKit dev server | `http://127.0.0.1:5173` |
 | `bun run dev:api` | Start Elysia API server | `http://127.0.0.1:3001` (`/api/v1/health`, `/openapi`) |
-| `bun run dev:worker` | Run worker entry point | Prints idle message and exits `0` (queue not yet enabled) |
+| `bun run dev:worker` | Run worker entry point | Starts Bun in watch mode and prints the idle status. Use `bun run worker:check` for a one-shot check. |
 
 ## Validation
 
@@ -110,4 +110,4 @@ On failure, `playwright-report/` and `test-results/` are uploaded as workflow ar
 - [Development Standards](docs/DEVELOPMENT_STANDARDS.md)
 - [Project Status](docs/PROJECT_STATUS.md)
 - [Changelog](CHANGELOG.md)
-- [Release Notes (v0.1.0 draft)](docs/releases/0.1.0.md)
+- [Release Notes (v0.1.0)](docs/releases/0.1.0.md)

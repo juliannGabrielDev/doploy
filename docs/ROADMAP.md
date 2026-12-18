@@ -4,7 +4,7 @@ Approved 2026-12-17. Versions are targets. Advance on demonstrated outcomes with
 
 | Target | Scope | Exit demonstration |
 | --- | --- | --- |
-| 0.1.0 | Foundation | From a clean checkout, install the Bun workspace, build web, API and worker, and reproduce static checks and tests in GitHub Actions. **(Technical criteria passed; release publication pending)** |
+| 0.1.0 | Foundation | From a clean checkout, install the Bun workspace, build web, API and worker, and reproduce static checks and tests in GitHub Actions. **Technical criteria passed in [CI #6](https://github.com/juliannGabrielDev/doploy/actions/runs/50382476483).** |
 | 0.2.0 | Core infrastructure | Apply SQLite migrations, provision the administrator, deny unauthenticated access and recover encrypted settings after restart without exposing plaintext in logs. |
 | 0.3.0 | Docker engine | Build, inspect and remove a fixture via ContainerProvider. Stream and cancel logs on local Docker and Linux. |
 | 0.4.0 | Deployment engine | Deploy a pinned local Git revision with a Dockerfile. Queue a second deployment and restart the worker without duplicating the first. |
