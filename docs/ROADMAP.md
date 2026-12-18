@@ -4,7 +4,7 @@ Approved 2026-12-17. Versions are targets. Advance on demonstrated outcomes with
 
 | Target | Scope | Exit demonstration |
 | --- | --- | --- |
-| 0.1.0 | Foundation | From a clean checkout, install the Bun workspace, build web, API and worker, and reproduce static checks and tests in GitHub Actions. |
+| 0.1.0 | Foundation | From a clean checkout, install the Bun workspace, build web, API and worker, and reproduce static checks and tests in GitHub Actions. **(Technical criteria passed; release publication pending)** |
 | 0.2.0 | Core infrastructure | Apply SQLite migrations, provision the administrator, deny unauthenticated access and recover encrypted settings after restart without exposing plaintext in logs. |
 | 0.3.0 | Docker engine | Build, inspect and remove a fixture via ContainerProvider. Stream and cancel logs on local Docker and Linux. |
 | 0.4.0 | Deployment engine | Deploy a pinned local Git revision with a Dockerfile. Queue a second deployment and restart the worker without duplicating the first. |
@@ -17,9 +17,9 @@ Approved 2026-12-17. Versions are targets. Advance on demonstrated outcomes with
 
 ## Foundation sequence
 
-1. DOPLOY-INIT-001 — Inspect existing work and establish a reproducible workspace with minimal runnable applications.
-2. Add formatting, lint, Svelte diagnostics, strict type checks and tests to a pull request workflow. Verify a deliberately failing check is detected in an isolated test.
-3. Repeat setup from a clean checkout, review the phase and record evidence before marking 0.1.0 complete.
+1. **Completed** — `DOPLOY-INIT-001`: Inspect existing work and establish a reproducible workspace with minimal runnable applications.
+2. **Completed** — `DOPLOY-OPS-001` & `DOPLOY-OPS-002`: Add formatting, lint, Svelte diagnostics, strict type checks, unit tests, and Playwright tests to GitHub Actions CI with pinned SHAs and failure diagnostics.
+3. **Completed (technical) / Pending (publication)** — `DOPLOY-AUDIT-001`, `DOPLOY-FIX-001`, and `DOPLOY-OPS-003`: Audit and fix foundation findings, verify post-merge CI on `main` (`823aa64`), and prepare `v0.1.0` release notes and changelog. Publication of the `v0.1.0` prerelease remains pending.
 
 ## Delivery practice
 
