@@ -4,7 +4,7 @@
 
 Lightweight, open-source, self-hosted deployment platform for single-host Docker environments.
 
-> **Status:** Under development (foundation workspace, targeting `0.1.0`). Not production-ready.
+> **Status:** Development foundation (`0.1.0` prerelease preparation). Not production-ready.
 
 ## Project Overview
 
@@ -110,3 +110,4 @@ On failure, `playwright-report/` and `test-results/` are uploaded as workflow ar
 - [Development Standards](docs/DEVELOPMENT_STANDARDS.md)
 - [Project Status](docs/PROJECT_STATUS.md)
 - [Changelog](CHANGELOG.md)
+- [Release Notes (v0.1.0 draft)](docs/releases/0.1.0.md)
