@@ -66,3 +66,11 @@ Use Semantic Versioning. Define the public contract before the first stable rele
 ## 12. Agent autonomy
 
 Agents may inspect, implement, test and document changes within the assigned task. Obtain explicit approval for major architecture changes, destructive operations or external publication unless the current instruction already authorizes that exact action. Preserve unrelated work. Report verification gaps and remaining risks.
+
+## 13. Cross-platform line endings
+
+- Default to LF (`\n`) for all text files across operating systems.
+- Reserve CRLF (`\r\n`) strictly for Windows-specific scripts (`*.bat`, `*.cmd`).
+- Treat `.gitattributes` as the repository-level authority for Git checkout and normalization behavior.
+- Keep `.editorconfig` and `biome.json` (`formatter.lineEnding: "lf"`) aligned with `.gitattributes`.
+- Avoid unnecessary repository-wide formatting churn; normalize only affected files when line-ending drift occurs.
