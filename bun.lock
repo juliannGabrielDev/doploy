@@ -12,18 +12,18 @@
     },
     "apps/api": {
       "name": "@doploy/api",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@elysiajs/openapi": "^1.4.0",
         "elysia": "^1.4.0",
       },
       "devDependencies": {
-        "@types/bun": "latest",
+        "@types/bun": "^1.4.5",
       },
     },
     "apps/web": {
       "name": "@doploy/web",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "devDependencies": {
         "@sveltejs/adapter-node": "^5.2.12",
         "@sveltejs/kit": "^2.17.3",
@@ -37,9 +37,9 @@
     },
     "apps/worker": {
       "name": "@doploy/worker",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "devDependencies": {
-        "@types/bun": "latest",
+        "@types/bun": "^1.4.5",
       },
     },
   },

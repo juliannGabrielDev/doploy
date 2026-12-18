@@ -1,6 +1,6 @@
 {
   "name": "@doploy/api",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,6 +14,6 @@
     "elysia": "^1.4.0"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "^1.4.5"
   }
 }

@@ -1,23 +1,30 @@
 # Doploy | Project status
 
-**2026-12-17 · DOPLOY-OPS-002 implemented · Next target 0.1.0**
+**2026-12-18 · DOPLOY-FIX-001 implemented · Next target 0.1.0 (unreleased)**
 
-## Verified baseline
+## Verified implementation
 
-- **Date:** 2026-12-17
-- **Task IDs:** `DOPLOY-INIT-001`, `DOPLOY-OPS-001`, `DOPLOY-OPS-002`
-- **Inspected revision:** No Git commit history (`git rev-parse --short HEAD` failed; repository is ready for initial commit).
-- **Runtime:** Bun `1.4.4` on Windows.
+- **Repository:** `https://github.com/juliannGabrielDev/doploy`
+- **Completed foundation tasks:** `DOPLOY-INIT-001`, `DOPLOY-OPS-001`, `DOPLOY-OPS-002`, `DOPLOY-AUDIT-001`, `DOPLOY-FIX-001`
+- **Audited baseline revision:** `ac60b86283bebf4c086645773bc7e818a58dc592` (`main`)
+- **Current branch:** `fix/foundation-audit` (branched from `ac60b86283bebf4c086645773bc7e818a58dc592`)
+- **Runtime:** Bun `1.4.4` (`packageManager: "bun@1.4.4"`)
 
-### Changed paths (DOPLOY-OPS-002)
+### Previously verified remote CI
 
-- `playwright.config.ts`
-- `.github/workflows/ci.yml`
-- `.gitignore`
-- `README.md`
-- `docs/PROJECT_STATUS.md`
+- **Run:** `https://github.com/juliannGabrielDev/doploy/actions/runs/50235670584` (on `ac60b86283bebf4c086645773bc7e818a58dc592`, `ubuntu-latest`, Bun `1.4.4`).
+- All CI steps passed, and the Node.js 20 deprecation warning was resolved by upgrading `actions/checkout` to `v7.0.1`.
+- **Windows Playwright resolution:** Resolved earlier by configuring `channel: "chromium"` and `headless: true` in `playwright.config.ts`.
 
-### Local verification results
+### DOPLOY-FIX-001 changes awaiting remote verification
+
+- **AUDIT-001:** Reconciled `docs/PROJECT_STATUS.md` with actual Git history and remote CI evidence.
+- **AUDIT-002:** Synchronized `document.documentElement.lang` with the active locale in `apps/web/src/routes/+page.svelte`, improved toggle `aria-label` in `apps/web/src/lib/i18n.ts`, and extended `tests/e2e/language-toggle.spec.ts` (including `html[lang]` and keyboard `Enter` activation).
+- **AUDIT-003:** Replaced `@types/bun: "latest"` with `"^1.4.5"` in `apps/api/package.json` and `apps/worker/package.json`, and added `"packageManager": "bun@1.4.4"` to root `package.json`.
+- **AUDIT-004:** Aligned workspace and OpenAPI versions to `0.1.0` and added `CHANGELOG.md` (`[Unreleased]`).
+- **AUDIT-005:** Updated `README.md` with full setup, development, validation, e2e, diagnostic, and CI documentation.
+
+### Local verification (2026-12-18)
 
 | Check | Command | Outcome |
 | --- | --- | --- |
@@ -28,34 +35,10 @@
 | Worker check mode | `bun run worker:check` | Passed (`exit 0`, no Docker/DB) |
 | Browser e2e | `bun run test:e2e` (`channel: "chromium"`, `headless: true`) | Passed (`1 passed`) |
 
-### Playwright diagnostic verification
-
-- Verified with a temporary controlled failure test under `CI=true`:
-  - Screenshot captured: `test-results/.../test-failed-1.png`
-  - Trace retained: `test-results/.../trace.zip`
-  - HTML report generated: `playwright-report/index.html`
-- Temporary failure fixture was removed afterward and `bun run test:e2e` passed.
-
-### GitHub Actions dependency decisions
-
-- `actions/checkout`: pinned to `11bd71901bbe5b1630ceea73d27597364c9af683` (`v4.2.2`) with `persist-credentials: false`.
-- `oven-sh/setup-bun`: pinned to `0c5077e51419868618aeaa5fe8019c62421857d6` (`v2.2.0`).
-- `actions/upload-artifact`: pinned to `65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08` (`v4.6.0`) with `if-no-files-found: ignore` and `retention-days: 7`.
-
-### Repository audit findings
-
-- All tracked candidates (`git ls-files --others --exclude-standard`) are expected source, config, lockfile, and documentation files.
-- `node_modules/`, `.svelte-kit/`, `dist/`, `build/`, `playwright-report/`, and `test-results/` are properly ignored.
-- No secrets, credentials, or unintended binaries are present.
-
-### Remaining risks
-
-- Remote GitHub Actions execution on `ubuntu-latest` has not been observed yet (no commit/push performed).
-
 ## Deferred decisions
 
-License selection is pending. Do not add license text or select a package license. Linux test distribution, recovery procedures and rollback image retention remain open.
+License selection is pending. Do not add license text or select a package license. Linux distribution testing, recovery procedures and rollback image retention remain open.
 
 ## Next action
 
-Create the initial commit and push to `main`, then verify the first GitHub Actions `CI` run on `ubuntu-latest` before marking `0.1.0` complete.
+Commit and push `fix/foundation-audit`, open a pull request to `main`, and verify the resulting GitHub Actions `CI` run before proceeding to `0.1.0` release publication (`DOPLOY-OPS-003`).
